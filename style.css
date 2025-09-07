@@ -1,0 +1,280 @@
+:root {
+    --bg-color-light: #f4f7f6;
+    --container-bg-light: #ffffff;
+    --text-color-light: #333333;
+    --input-bg-light: #e9eef0;
+    --btn-bg-light: #160dba;
+    --btn-text-light: #ffffff;
+    --task-border-light: #e0e0e0;
+    --hover-bg-light: #f0f0f0;
+    --footer-text-light: #888;
+    --header-color-light: #160dba;
+    --filter-active-light: #160dba;
+}
+
+.dark-mode {
+    --bg-color-light: #121212;
+    --container-bg-light: #1e1e1e;
+    --text-color-light: #e0e0e0;
+    --input-bg-light: #2c2c2c;
+    --btn-bg-light: #6a1b9a;
+    --btn-text-light: #ffffff;
+    --task-border-light: #3c3c3c;
+    --hover-bg-light: #2c2c2c;
+    --footer-text-light: #666;
+    --header-color-light: #6a1b9a;
+    --filter-active-light: #6a1b9a;
+}
+
+/* Animation for tasks entering the list */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color-light);
+    color: var(--text-color-light);
+    transition: background-color 0.3s, color 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align to top */
+    min-height: 100vh;
+    padding-top: 2rem;
+}
+
+.app-container {
+    background-color: var(--container-bg-light);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: var(--header-color-light);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+#theme-toggle {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.input-container {
+    display: flex;
+    margin-bottom: 1rem; /* Reduced margin */
+}
+
+#task-input {
+    flex-grow: 1;
+    padding: 0.75rem;
+    border: 2px solid var(--input-bg-light);
+    border-radius: 8px 0 0 8px;
+    font-size: 1rem;
+    background-color: var(--input-bg-light);
+    color: var(--text-color-light);
+    outline: none;
+    transition: border-color 0.3s;
+    font-family: 'Poppins', sans-serif;
+}
+
+#task-input:focus {
+    border-color: var(--header-color-light);
+}
+
+#add-task-btn {
+    background-color: var(--btn-bg-light);
+    color: var(--btn-text-light);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+}
+
+#add-task-btn:hover {
+    opacity: 0.9;
+}
+
+/* Filter Buttons Styling */
+.filter-container {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.filter-btn {
+    background: none;
+    border: none;
+    color: var(--footer-text-light);
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    transition: color 0.3s, background-color 0.3s;
+}
+
+.filter-btn.active {
+    color: var(--filter-active-light);
+    font-weight: 600;
+}
+
+#task-list {
+    list-style-type: none;
+    padding: 0;
+    min-height: 100px; /* Give it some height for the empty message */
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--container-bg-light);
+    border: 1px solid var(--task-border-light);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    transition: background-color 0.3s, transform 0.2s, opacity 0.3s;
+}
+
+/* Animation class for adding tasks */
+.task-item-enter {
+    animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* Animation for removing tasks */
+.task-item.removing {
+    opacity: 0;
+    transform: translateX(100%);
+}
+
+.task-item:hover {
+    background-color: var(--hover-bg-light);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Style for when an item is being dragged */
+.task-item.dragging {
+    opacity: 0.5;
+    background: var(--hover-bg-light);
+}
+
+.task-item input[type="checkbox"] {
+    margin-right: 1rem;
+    cursor: pointer;
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--header-color-light);
+}
+
+.task-text {
+    flex-grow: 1;
+    text-align: left;
+    font-size: 1.1rem;
+    cursor: pointer; /* make it clear that it's clickable */
+}
+
+.task-text.completed {
+    text-decoration: line-through;
+    color: #888;
+    opacity: 0.7;
+}
+
+.task-item-edit-input {
+    flex-grow: 1;
+    padding: 0.5rem;
+    border: 2px solid var(--input-bg-light);
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: var(--input-bg-light);
+    color: var(--text-color-light);
+    outline: none;
+    transition: border-color 0.3s;
+    font-family: 'Poppins', sans-serif;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: #e74c3c;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.delete-btn:hover {
+    color: #c0392b;
+}
+
+/* Empty State Message Styling */
+.empty-state-message {
+    color: var(--footer-text-light);
+    padding: 2rem;
+    text-align: center;
+    font-style: italic;
+}
+
+.footer {
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    color: var(--footer-text-light);
+}
+
+.footer p {
+    margin-bottom: 0.25rem;
+}
+
+.footer a {
+    color: var(--header-color-light);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+.footer-btn {
+    background-color: var(--btn-bg-light);
+    color: var(--btn-text-light);
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-top: 1rem;
+    transition: background-color 0.3s;
+}
+
+.footer-btn:hover {
+    opacity: 0.9;
+}
